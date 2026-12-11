@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light;
+
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-secondary: #0f766e;
+  --color-accent: #f59e0b;
+  --color-danger: #dc2626;
+
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f7fb;
+  --color-surface-raised: #ffffff;
+  --color-text: #172033;
+  --color-text-muted: #64748b;
+  --color-border: #dce3ed;
+
+  --font-latin: 'Plus Jakarta Sans', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgb(23 32 51 / 6%);
+  --shadow-md: 0 12px 32px rgb(23 32 51 / 10%);
+  --shadow-lg: 0 24px 60px rgb(23 32 51 / 14%);
+
+  --container-width: 72rem;
+  --navbar-height: 4.5rem;
+}
