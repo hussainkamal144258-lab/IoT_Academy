@@ -8,8 +8,13 @@ const SUPPORTED_LANGUAGES = ['en', 'rw', 'ar']
 function getInitialLanguage() {
   if (typeof window === 'undefined') return 'en'
 
-  const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
-  return SUPPORTED_LANGUAGES.includes(savedLanguage) ? savedLanguage : 'en'
+  try {
+    const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY)
+    return SUPPORTED_LANGUAGES.includes(savedLanguage) ? savedLanguage : 'en'
+  } catch (error) {
+    console.error('Unable to read the saved IOT_Academy language.', error)
+    return 'en'
+  }
 }
 
 export function LanguageProvider({ children }) {
@@ -20,7 +25,6 @@ export function LanguageProvider({ children }) {
     }
 
     setLanguageState(nextLanguage)
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, nextLanguage)
   }, [])
   const isRTL = language === 'ar'
   const ui = uiTranslations[language] || uiTranslations.en
@@ -28,7 +32,11 @@ export function LanguageProvider({ children }) {
   useEffect(() => {
     document.documentElement.lang = language
     document.documentElement.dir = isRTL ? 'rtl' : 'ltr'
-    window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, language)
+    } catch (error) {
+      console.error('Unable to save the IOT_Academy language.', error)
+    }
   }, [language, isRTL])
 
   const value = useMemo(
